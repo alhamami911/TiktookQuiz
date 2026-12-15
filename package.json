@@ -1,0 +1,25 @@
+{
+  "name": "tiktook-quiz",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Arabic-first live trivia for streamers: host dashboard, OBS overlay and simulated chat",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "db:up": "docker compose up -d --wait db",
+    "test": "node --env-file-if-exists=.env --test test/*.test.js",
+    "test:e2e": "node --env-file-if-exists=.env --test --test-timeout=180000 test/browser.e2e.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

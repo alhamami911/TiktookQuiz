@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة المسابقات</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="#/" class="brand">لوحة المسابقات</a>
+    <span id="online" class="offline" role="status" hidden>انقطع الاتصال، تجري إعادة المحاولة</span>
+    <span id="account" hidden><bdi id="username"></bdi> <button id="logout" class="link">تسجيل الخروج</button></span>
+  </header>
+  <p id="error" role="alert" hidden></p>
+
+  <main id="login-view" hidden>
+    <form id="login-form" class="panel narrow">
+      <h1>مسابقات مباشرة لبثّك</h1>
+      <label>اسم المستخدم <input name="username" autocomplete="username" required minlength="3" maxlength="40"></label>
+      <label>كلمة المرور <input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="200"></label>
+      <div class="actions">
+        <button class="primary" value="login">دخول</button>
+        <button value="register">إنشاء حساب جديد</button>
+      </div>
+    </form>
+  </main>
+
+  <main id="list-view" hidden>
+    <form id="create-form" class="panel">
+      <h1>جلسة جديدة</h1>
+      <label>اسم الجلسة <input name="title" required maxlength="100" placeholder="مسابقة الخميس"></label>
+      <div class="actions">
+        <button class="primary">إنشاء الجلسة</button>
+        <button type="button" id="demo">إنشاء جلسة تجريبية جاهزة</button>
+      </div>
+    </form>
+    <section class="panel">
+      <h2>جلساتي</h2>
+      <ul id="sessions" class="rows"></ul>
+    </section>
+  </main>
+
+  <main id="session-view" hidden>
+    <div class="columns">
+      <div>
+        <section class="panel stage">
+          <p><bdi id="title"></bdi> <span id="status" class="tag"></span></p>
+          <div class="stage-line">
+            <h1 id="stage-title"></h1>
+            <span id="timer" hidden></span>
+          </div>
+          <p id="stage-detail"></p>
+          <div id="stage-actions" class="actions"></div>
+        </section>
+
+        <form id="question-form" class="panel">
+          <h2 id="form-title">إضافة سؤال</h2>
+          <label>اختر من بنك الأسئلة <select id="bank"></select></label>
+          <label>السؤال <input name="text" required maxlength="300"></label>
+          <label>الإجابات المقبولة، كل صيغة في سطر
+            <textarea name="answers" rows="3" required></textarea>
+            <small>اكتب الصيغ المختلفة مثل «البقرة» و«البقره». التشكيل والمسافات الزائدة تُتجاهل تلقائيًا.</small>
+          </label>
+          <div class="pair">
+            <label>المدة بالثواني <input name="seconds" type="number" min="5" max="300" value="30" required></label>
+            <label id="kind-field">نوع السؤال
+              <select name="kind"><option value="regular">أساسي</option><option value="tiebreak">فاصل عند التعادل</option></select>
+            </label>
+          </div>
+          <label class="check" id="save-field"><input type="checkbox" name="saveToBank"> احفظه في بنك أسئلتي</label>
+          <div class="actions">
+            <button class="primary" id="save-question">إضافة السؤال</button>
+            <button type="button" id="cancel-edit" hidden>إلغاء التعديل</button>
+          </div>
+        </form>
+
+        <section class="panel">
+          <h2>الأسئلة</h2>
+          <ol id="questions" class="rows"></ol>
+        </section>
+      </div>
+
+      <div>
+        <section class="panel">
+          <h2>الترتيب</h2>
+          <ol id="leaderboard" class="rows"></ol>
+        </section>
+
+        <section class="panel">
+          <h2>شاشات OBS</h2>
+          <p class="hint">أضف الرابط في OBS كمصدر متصفح (Browser Source) بمقاس 1080×1920.</p>
+          <ul id="overlays" class="rows"></ul>
+          <form id="overlay-form" class="inline">
+            <input name="label" required maxlength="60" placeholder="اسم الشاشة" aria-label="اسم الشاشة">
+            <button>إضافة شاشة</button>
+          </form>
+        </section>
+
+        <section class="panel" id="simulator">
+          <h2>محاكي التعليقات</h2>
+          <form id="chat-form">
+            <div class="pair">
+              <label>المشاهد <input name="viewer" list="viewers" value="سارة" required maxlength="100"></label>
+              <label>التعليق <input name="text" required maxlength="500" autocomplete="off"></label>
+            </div>
+            <datalist id="viewers"></datalist>
+            <div class="actions">
+              <button class="primary">إرسال التعليق</button>
+              <button type="button" id="send-correct">إجابة صحيحة من هذا المشاهد</button>
+              <button type="button" id="send-burst">إجابات صحيحة من الجميع معًا</button>
+              <button type="button" id="send-duplicate">إعادة إرسال آخر تعليق</button>
+              <button type="button" id="autoplay">تشغيل الجلسة تلقائيًا</button>
+            </div>
+          </form>
+          <ul id="feed" class="rows" aria-label="التعليقات"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
