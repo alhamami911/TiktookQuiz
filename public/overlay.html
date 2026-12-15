@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>شاشة البث</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/overlay.css">
+  <script type="module" src="/overlay.js"></script>
+</head>
+<body>
+  <main id="screen" hidden>
+    <section id="card">
+      <header>
+        <span id="label"></span>
+        <span id="seconds" hidden></span>
+      </header>
+      <div id="bar" hidden><i id="fill"></i></div>
+      <h1 id="headline"></h1>
+      <p id="detail" hidden></p>
+      <p id="rule" hidden>الفوز لأول إجابة صحيحة تصل إلى الخادم</p>
+    </section>
+    <section id="board" hidden>
+      <h2>الترتيب</h2>
+      <ol id="rows"></ol>
+    </section>
+  </main>
+</body>
+</html>

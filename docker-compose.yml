@@ -1,0 +1,26 @@
+name: tiktook-quiz
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: quiz
+      POSTGRES_PASSWORD: quiz
+      POSTGRES_DB: quiz
+    ports: ["127.0.0.1:5544:5432"]
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quiz -h 127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  # Optional: `docker compose --profile app up --build` runs everything in containers.
+  app:
+    profiles: ["app"]
+    build: .
+    environment:
+      DATABASE_URL: postgres://quiz:quiz@db:5432/quiz
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  db-data:

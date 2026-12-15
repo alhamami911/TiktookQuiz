@@ -1,0 +1,40 @@
+/* Transparent page for OBS. Sizes follow the canvas, so 1080x1920 and 1920x1080 both work. */
+:root {
+  --ink: #1d1330;
+  --ink-soft: #35264f;
+  --paper: #fffaf0;
+  --saffron: #ffc531;
+  --mint: #4be0b0;
+  --coral: #ff7a66;
+  --u: min(1.852vw, 1.852vh);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; background: transparent; overflow: hidden; }
+body { font-family: "Segoe UI", "Geeza Pro", "Noto Sans Arabic", Tahoma, sans-serif; color: var(--paper); font-size: calc(var(--u) * 1.6); }
+main { width: calc(var(--u) * 48); max-width: 94vw; margin: calc(var(--u) * 4) auto 0; display: grid; gap: calc(var(--u) * 1.2); }
+
+#card { background: var(--ink); border-radius: calc(var(--u) * 1.6); padding: calc(var(--u) * 2) calc(var(--u) * 2.4); border-bottom: calc(var(--u) * .5) solid var(--saffron); }
+#card[data-tone="won"] { border-color: var(--mint); }
+#card[data-tone="timeout"] { border-color: var(--coral); }
+header { display: flex; justify-content: space-between; align-items: center; min-height: calc(var(--u) * 4); }
+#label { color: var(--saffron); font-weight: 700; font-size: calc(var(--u) * 1.8); }
+#card[data-tone="won"] #label { color: var(--mint); }
+#card[data-tone="timeout"] #label { color: var(--coral); }
+#seconds { font-size: calc(var(--u) * 4); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+#seconds.hurry { color: var(--coral); }
+#bar { height: calc(var(--u) * .7); background: var(--ink-soft); border-radius: 99px; margin-top: calc(var(--u) * .8); overflow: hidden; }
+#fill { display: block; height: 100%; background: var(--saffron); transform-origin: right; }
+h1 { font-size: calc(var(--u) * 3.2); line-height: 1.45; margin-top: calc(var(--u) * 1); overflow-wrap: anywhere; text-wrap: balance; }
+h1.long { font-size: calc(var(--u) * 2.2); }
+#detail { font-size: calc(var(--u) * 2); line-height: 1.6; margin-top: calc(var(--u) * .5); overflow-wrap: anywhere; }
+#rule { color: #cabfdd; margin-top: calc(var(--u) * 1); }
+
+#board { background: var(--ink); border-radius: calc(var(--u) * 1.6); padding: calc(var(--u) * 1.4) calc(var(--u) * 2.4); }
+h2 { font-size: calc(var(--u) * 1.6); color: #cabfdd; font-weight: 600; }
+ol { list-style: none; padding: 0; }
+li { display: flex; gap: calc(var(--u) * 1.2); align-items: baseline; padding: calc(var(--u) * .5) 0; font-size: calc(var(--u) * 2); }
+li + li { border-top: 1px solid var(--ink-soft); }
+li .rank { color: var(--saffron); font-weight: 800; min-width: 1.2em; }
+li .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+li .score { font-weight: 800; }

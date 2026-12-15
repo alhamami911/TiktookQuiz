@@ -1,0 +1,12 @@
+[
+  { "key": "capital-france", "text": "ما عاصمة فرنسا؟", "answers": ["باريس"], "seconds": 30 },
+  { "key": "largest-planet", "text": "ما أكبر كوكب في المجموعة الشمسية؟", "answers": ["المشتري", "كوكب المشتري"], "seconds": 30 },
+  { "key": "longest-surah", "text": "ما أطول سورة في القرآن الكريم؟", "answers": ["البقرة", "سورة البقرة", "البقره", "سورة البقره"], "seconds": 30 },
+  { "key": "capital-japan", "text": "ما عاصمة اليابان؟", "answers": ["طوكيو"], "seconds": 30 },
+  { "key": "fastest-land-animal", "text": "ما أسرع حيوان بري؟", "answers": ["الفهد", "فهد"], "seconds": 30 },
+  { "key": "red-planet", "text": "أي كوكب يُعرف بالكوكب الأحمر؟", "answers": ["المريخ", "كوكب المريخ"], "seconds": 30 },
+  { "key": "world-cup-2022", "text": "ما الدولة التي استضافت كأس العالم 2022؟", "answers": ["قطر", "دولة قطر"], "seconds": 30 },
+  { "key": "hexagon-sides", "text": "كم ضلعًا للشكل السداسي؟", "answers": ["6", "٦", "ستة", "سته"], "seconds": 30 },
+  { "key": "largest-ocean", "text": "ما أكبر محيط في العالم؟", "answers": ["الهادئ", "المحيط الهادئ", "الهادي", "المحيط الهادي"], "seconds": 30 },
+  { "key": "gold-symbol", "text": "ما المعدن الذي رمزه الكيميائي Au؟", "answers": ["الذهب", "ذهب"], "seconds": 30 }
+]
